@@ -1,6 +1,6 @@
 # k-distributed-saga
 
-K0795 · 补偿事务编排 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0795 · 补偿事务编排 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Saga 补偿事务编排器，顺序执行步骤并在任一步失败时严格逆序补偿已提交前缀，保证最终净副作用清零。
 
@@ -11,7 +11,7 @@ Saga 补偿事务编排器，顺序执行步骤并在任一步失败时严格逆
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import distributed_saga;`：
 
 ```sh
-k add kense-labs/k-distributed-saga --version "^0.1.0"
+k add kense-labs/k-distributed-saga --version "^0.1.1"
 k lock
 k audit
 ```
