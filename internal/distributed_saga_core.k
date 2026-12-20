@@ -1,4 +1,4 @@
-namespace core;
+namespace distributed_saga_core;
 
 import std;
 

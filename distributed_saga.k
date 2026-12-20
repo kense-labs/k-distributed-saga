@@ -1,7 +1,7 @@
 namespace distributed_saga;
 
 import std;
-import .internal.core;
+import .internal.distributed_saga_core;
 
 struct SagaOutcome {
     ok:          bool = false,
@@ -32,7 +32,7 @@ fn compensate(step_ok: const bool[:], n: i64) -> SagaOutcome {
         }
     }
     if !failed {
-        let _all = core::all_pass(step_ok, n);
+        let _all = distributed_saga_core::all_pass(step_ok, n);
         return SagaOutcome { ok: true, rc: 0, completed: done, compensated: 0, net_effects: done };
     }
     var comp: i64 = 0;
