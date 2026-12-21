@@ -11,13 +11,13 @@ struct SagaOutcome {
     net_effects: i64  = 0,
 }
 
-fn saga_diagnostic(rc: i64) -> const u8[:] {
+inline fn saga_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid saga step count"; }
     return "saga step failed; completed prefix compensated in reverse";
 }
 
-fn compensate(step_ok: const bool[:], n: i64) -> SagaOutcome {
+inline fn compensate(step_ok: const bool[:], n: i64) -> SagaOutcome {
     if n <= 0 || n > 8 || n > step_ok.len {
         return SagaOutcome { ok: false, rc: 1, completed: 0, compensated: 0, net_effects: 0 };
     }
